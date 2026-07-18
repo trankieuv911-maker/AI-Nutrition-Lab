@@ -1,0 +1,498 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #eefaff, #f4fff7);
+    color: #17324d;
+    min-height: 100vh;
+}
+
+
+/* Thanh menu */
+.topbar {
+    width: 100%;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #168aad;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #637789;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #e3f8ed;
+    color: #168aad;
+}
+
+.ai-status {
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #e3f8ed;
+    color: #168a5a;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Nội dung */
+.container {
+    width: 90%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 45px 0 70px;
+}
+
+
+/* Tiêu đề */
+.page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.small-title {
+    color: #28a86b;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.page-title h1 {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.page-title h1 span {
+    color: #28a86b;
+}
+
+.subtitle {
+    color: #718096;
+    font-size: 16px;
+}
+
+.title-icon {
+    width: 110px;
+    height: 110px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b9f3d0, #a9e7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    box-shadow: 0 15px 30px rgba(22, 138, 173, 0.15);
+    animation: float 3s ease-in-out infinite;
+}
+
+
+/* Khu vực chính */
+.meal-lab {
+    display: grid;
+    grid-template-columns: 260px 1fr 360px;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* Card */
+.food-library,
+.meal-tray-section,
+.analysis-panel {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.food-library h2,
+.meal-tray-section h2,
+.analysis-panel h2 {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+
+/* Tìm kiếm */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #f4fbfc;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+
+/* Nhóm thực phẩm */
+.food-group {
+    margin-bottom: 20px;
+}
+
+.food-group h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #168aad;
+}
+
+.food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.food-item {
+    border: none;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: #f5fbfc;
+    color: #536a7a;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.food-item:hover {
+    background: #e3f8ed;
+    color: #168aad;
+    transform: translateX(5px);
+}
+
+
+/* Khay ăn */
+.meal-tray-section {
+    min-height: 620px;
+    text-align: center;
+}
+
+.meal-tray {
+    min-height: 450px;
+    border: 3px dashed #b8dce1;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #fbffff, #f3fff8);
+    padding: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.meal-tray:hover {
+    border-color: #28a86b;
+}
+
+.empty-tray {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #8ca1ad;
+    font-size: 60px;
+}
+
+.empty-tray p {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.tray-food {
+    width: 110px;
+    padding: 15px 8px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+    font-size: 35px;
+    animation: popIn 0.4s ease;
+    position: relative;
+}
+
+.tray-food span {
+    display: block;
+    font-size: 12px;
+    color: #536a7a;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.remove-food {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 23px;
+    height: 23px;
+    border: none;
+    border-radius: 50%;
+    background: #ff7675;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.hint {
+    color: #8ca1ad;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+
+/* Thống kê dinh dưỡng */
+.nutrition-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 15px;
+    background: #f4fbfc;
+}
+
+.stat-card > span {
+    font-size: 25px;
+}
+
+.stat-card small {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    margin-bottom: 3px;
+}
+
+.stat-card strong {
+    color: #168aad;
+    font-size: 14px;
+}
+
+
+/* Biểu đồ */
+.chart-section {
+    margin-top: 25px;
+}
+
+.chart-section h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.chart {
+    width: 190px;
+    height: 190px;
+    margin: auto;
+    border-radius: 50%;
+    background: conic-gradient(
+        #168aad 0% 25%,
+        #28a86b 25% 50%,
+        #f6c453 50% 75%,
+        #a78bfa 75% 100%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.8s ease;
+}
+
+.chart-center {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #168aad;
+    font-weight: 800;
+}
+
+
+/* Nút đánh giá */
+.evaluate-button {
+    width: 100%;
+    border: none;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #168aad, #28a86b);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(22, 138, 173, 0.25);
+    transition: 0.3s;
+}
+
+.evaluate-button:hover {
+    transform: translateY(-4px);
+}
+
+
+/* Nhận xét AI */
+.ai-feedback {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 15px;
+    background: #f4fbfc;
+    color: #5f7184;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ai-feedback span {
+    font-size: 22px;
+}
+
+.ai-feedback.success {
+    background: #e3f8ed;
+    color: #168a5a;
+}
+
+.ai-feedback.warning {
+    background: #fff4df;
+    color: #9a6a00;
+}
+
+
+/* Animation */
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 1250px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .meal-lab {
+        grid-template-columns: 230px 1fr;
+    }
+
+    .analysis-panel {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 800px) {
+    .meal-lab {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        align-items: flex-start;
+    }
+
+    .page-title h1 {
+        font-size: 35px;
+    }
+
+    .title-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: 92%;
+    }
+
+    .topbar {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .ai-status {
+        display: none;
+    }
+}

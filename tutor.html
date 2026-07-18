@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hỏi AI - AI Nutrition Lab</title>
+
+    <link rel="stylesheet" href="tutor.css">
+
+</head>
+
+<body>
+
+
+    <!-- =========================
+         THANH MENU
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span class="logo-icon">🧠</span>
+
+            <span>AI Nutrition Lab</span>
+
+        </div>
+
+
+        <nav class="nav-menu">
+
+            <a href="index.html">🏠 Trang chủ</a>
+
+            <a href="vision.html">🔬 Khám phá thực phẩm</a>
+
+            <a href="digestion.html">🧬 Hành trình tiêu hóa</a>
+
+            <a href="meal.html">🍱 Bữa ăn thông minh</a>
+
+            <a href="safety.html">🛡️ Thực phẩm an toàn</a>
+
+            <a href="tutor.html" class="active">🤖 Hỏi AI</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         KHU VỰC CHÍNH
+    ========================== -->
+
+    <main class="main-container">
+
+
+        <!-- TIÊU ĐỀ -->
+
+        <section class="hero-section">
+
+            <div class="hero-icon">
+
+                🤖
+
+            </div>
+
+
+            <div>
+
+                <h1>Hỏi AI</h1>
+
+                <p>
+
+                    Đặt câu hỏi về dinh dưỡng và cơ thể người
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- KHU VỰC CHAT -->
+
+        <section class="chat-wrapper">
+
+
+            <!-- KHUNG CHAT -->
+
+            <div class="chat-box">
+
+
+                <!-- HEADER CHAT -->
+
+                <div class="chat-header">
+
+                    <div class="ai-avatar">
+
+                        🤖
+
+                    </div>
+
+
+                    <div>
+
+                        <h2>AI Nutrition Assistant</h2>
+
+                        <span class="online">
+
+                            ● Đang hoạt động
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NỘI DUNG HỘI THOẠI -->
+
+                <div class="chat-messages" id="chatMessages">
+
+
+                    <!-- LỜI CHÀO AI -->
+
+                    <div class="message ai-message">
+
+                        <div class="message-avatar">
+
+                            🤖
+
+                        </div>
+
+
+                        <div class="message-content">
+
+                            <div class="message-name">
+
+                                AI Nutrition Lab
+
+                            </div>
+
+
+                            <div class="message-text">
+
+                                Xin chào! 👋
+
+                                <br><br>
+
+                                Mình là trợ lý AI của AI Nutrition Lab.
+
+                                Bạn có thể hỏi mình bất cứ điều gì về
+
+                                <b>dinh dưỡng, tiêu hóa và sức khỏe</b> nhé! 🥗
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ĐANG TRẢ LỜI -->
+
+                <div class="typing-box" id="typingBox">
+
+                    <div class="typing-avatar">
+
+                        🤖
+
+                    </div>
+
+
+                    <div class="typing-content">
+
+                        <span>AI đang suy nghĩ</span>
+
+
+                        <div class="typing-dots">
+
+                            <span></span>
+
+                            <span></span>
+
+                            <span></span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Ô NHẬP -->
+
+                <div class="input-area">
+
+
+                    <textarea
+
+                        id="questionInput"
+
+                        placeholder="Nhập câu hỏi của bạn..."
+
+                        rows="1"
+
+                    ></textarea>
+
+
+                    <button id="sendBtn">
+
+                        <span>Gửi</span>
+
+                        <span>➤</span>
+
+                    </button>
+
+                </div>
+
+
+
+                <div class="chat-note">
+
+                    💡 AI có thể hỗ trợ bạn học tập về dinh dưỡng và Khoa học tự nhiên.
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- GỢI Ý CÂU HỎI -->
+
+            <aside class="suggestions-box">
+
+
+                <div class="suggestions-header">
+
+                    <span>✨</span>
+
+                    <h3>Gợi ý câu hỏi</h3>
+
+                </div>
+
+
+                <p class="suggestions-description">
+
+                    Chọn một câu hỏi để bắt đầu trò chuyện
+
+                </p>
+
+
+                <div class="suggestion-list">
+
+
+                    <button class="suggestion-btn">
+
+                        <span>🥩</span>
+
+                        <span>Protein có vai trò gì?</span>
+
+                        <span>→</span>
+
+                    </button>
+
+
+                    <button class="suggestion-btn">
+
+                        <span>🧬</span>
+
+                        <span>Tiêu hóa diễn ra như thế nào?</span>
+
+                        <span>→</span>
+
+                    </button>
+
+
+                    <button class="suggestion-btn">
+
+                        <span>🍱</span>
+
+                        <span>Thế nào là bữa ăn hợp lí?</span>
+
+                        <span>→</span>
+
+                    </button>
+
+
+                    <button class="suggestion-btn">
+
+                        <span>🍊</span>
+
+                        <span>Vitamin có tác dụng gì?</span>
+
+                        <span>→</span>
+
+                    </button>
+
+
+                </div>
+
+
+
+                <div class="learning-card">
+
+                    <div class="learning-icon">
+
+                        🧠
+
+                    </div>
+
+
+                    <h3>Học cùng AI</h3>
+
+
+                    <p>
+
+                        Hãy đặt câu hỏi và khám phá thêm nhiều kiến thức thú vị nhé!
+
+                    </p>
+
+                </div>
+
+
+            </aside>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- THÔNG BÁO -->
+
+    <div class="toast" id="toast">
+
+        💬 Đã gửi câu hỏi!
+
+    </div>
+
+
+    <script src="tutor.js"></script>
+
+</body>
+
+</html>

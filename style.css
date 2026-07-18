@@ -1,0 +1,568 @@
+/* =====================================
+   AI NUTRITION LAB - TRANG CHỦ
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4fbfa;
+    color: #163b56;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    height: 78px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-bottom: 1px solid #e4eeee;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    color: #168aad;
+
+    font-size: 24px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    margin-left: 7px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav a {
+    color: #536b7a;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #168aad;
+}
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+    min-height: 610px;
+    padding: 70px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 80px;
+
+    background:
+        radial-gradient(circle at 85% 20%, #dff8ed 0, transparent 30%),
+        linear-gradient(135deg, #f4fbfa, #eefaff);
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-badge {
+    display: inline-block;
+
+    padding: 10px 18px;
+    margin-bottom: 25px;
+
+    border-radius: 30px;
+
+    background: #e4f7f0;
+    color: #168f68;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.08;
+    letter-spacing: -2px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #28a86b;
+}
+
+.hero p {
+    max-width: 520px;
+
+    color: #657b8b;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    margin-bottom: 32px;
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 23px;
+
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: #168aad;
+    color: white;
+
+    box-shadow: 0 10px 25px rgba(22, 138, 173, 0.25);
+}
+
+.btn-primary:hover {
+    background: #117b9b;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: white;
+    color: #168aad;
+
+    border: 1px solid #cfe5e8;
+}
+
+.btn-secondary:hover {
+    background: #eaf8f7;
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   HERO VISUAL
+===================================== */
+
+.hero-visual {
+    width: 450px;
+    height: 450px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brain-circle {
+    width: 320px;
+    height: 320px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 30% 25%, white 0 4%, transparent 5%),
+        linear-gradient(145deg, #d6f7e9, #c8edfc);
+
+    font-size: 145px;
+
+    box-shadow:
+        0 25px 60px rgba(22, 138, 173, 0.15),
+        inset 0 0 0 18px rgba(255, 255, 255, 0.45);
+
+    animation: float 5s ease-in-out infinite;
+}
+
+.floating-card {
+    position: absolute;
+
+    min-width: 145px;
+
+    padding: 14px 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+
+    border-radius: 17px;
+
+    color: #36596c;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 15px 35px rgba(27, 77, 91, 0.12);
+
+    animation: float 4s ease-in-out infinite;
+}
+
+.card-1 {
+    top: 40px;
+    left: 0;
+}
+
+.card-2 {
+    right: -15px;
+    top: 145px;
+    animation-delay: 1s;
+}
+
+.card-3 {
+    right: 30px;
+    bottom: 35px;
+    animation-delay: 2s;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.features-section {
+    padding: 80px 8%;
+    background: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: #20a36d;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 span {
+    color: #28a86b;
+}
+
+.section-heading p {
+    color: #718593;
+    font-size: 16px;
+}
+
+/* =====================================
+   FEATURE CARDS
+===================================== */
+
+.features-grid {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.feature-card {
+    min-height: 165px;
+
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: #f8fcfb;
+
+    border: 1px solid #e5eeee;
+    border-radius: 22px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+
+    background: white;
+
+    border-color: #bde5d5;
+
+    box-shadow: 0 18px 35px rgba(22, 138, 173, 0.12);
+}
+
+.feature-icon {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 19px;
+
+    background: #e8f8f1;
+
+    font-size: 31px;
+}
+
+.feature-content h3 {
+    color: #173d58;
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+.feature-content p {
+    color: #748793;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.arrow {
+    margin-left: auto;
+
+    color: #28a86b;
+
+    font-size: 25px;
+}
+
+/* =====================================
+   CTA
+===================================== */
+
+.cta-section {
+    padding: 75px 8%;
+
+    background:
+        linear-gradient(135deg, #e6f8f0, #e5f6fc);
+
+    text-align: center;
+}
+
+.cta-content h2 {
+    color: #163b56;
+
+    font-size: 35px;
+
+    margin-bottom: 12px;
+}
+
+.cta-content p {
+    color: #718593;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    padding: 28px;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    color: #82939d;
+
+    font-size: 14px;
+}
+
+.footer span {
+    margin: 0 8px;
+}
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .header {
+        padding: 0 4%;
+    }
+
+    .nav {
+        gap: 15px;
+    }
+
+    .nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .header {
+        height: auto;
+        padding: 18px 5%;
+
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: 320px;
+        height: 320px;
+    }
+
+    .brain-circle {
+        width: 230px;
+        height: 230px;
+
+        font-size: 100px;
+    }
+
+    .floating-card {
+        min-width: auto;
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+
+    .card-1 {
+        left: -5px;
+    }
+
+    .card-2 {
+        right: -10px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+}

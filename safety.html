@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Thực phẩm an toàn - AI Nutrition Lab</title>
+
+    <link rel="stylesheet" href="safety.css">
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <header class="navbar">
+
+        <div class="logo">
+            🧠 <span>AI Nutrition Lab</span>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Trang chủ</a>
+            <a href="vision.html">Khám phá thực phẩm</a>
+            <a href="digestion.html">Hành trình tiêu hóa</a>
+            <a href="meal.html">Bữa ăn thông minh</a>
+            <a href="safety.html" class="active">Thực phẩm an toàn</a>
+            <a href="#">Hỏi AI</a>
+            <a href="#">Hành trình học tập</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-icon">
+            🥗
+        </div>
+
+        <p class="hero-label">
+            🛡️ AI FOOD SAFETY
+        </p>
+
+        <h1>
+            Thực phẩm <span>an toàn</span>
+        </h1>
+
+        <p class="hero-description">
+            Khám phá, nhận biết và lựa chọn thực phẩm an toàn cùng AI
+        </p>
+
+    </section>
+
+
+    <main class="container">
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <div class="search-box">
+                🔍
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Tìm kiếm thực phẩm..."
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTER -->
+        <section class="filter-section">
+
+            <button class="filter-btn active" data-category="all">
+                Tất cả
+            </button>
+
+            <button class="filter-btn" data-category="meat">
+                🥩 Thịt
+            </button>
+
+            <button class="filter-btn" data-category="seafood">
+                🐟 Cá & Hải sản
+            </button>
+
+            <button class="filter-btn" data-category="vegetable">
+                🥬 Rau củ
+            </button>
+
+            <button class="filter-btn" data-category="fruit">
+                🍎 Trái cây
+            </button>
+
+            <button class="filter-btn" data-category="egg-milk">
+                🥚 Trứng & Sữa
+            </button>
+
+            <button class="filter-btn" data-category="grain">
+                🌾 Tinh bột
+            </button>
+
+        </section>
+
+
+        <!-- FOOD LIST -->
+        <section class="food-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p>🍽️ KHÁM PHÁ THỰC PHẨM</p>
+
+                    <h2>Chọn thực phẩm để tìm hiểu</h2>
+                </div>
+
+                <span id="foodCount">
+                    0 thực phẩm
+                </span>
+
+            </div>
+
+
+            <div id="foodGrid" class="food-grid"></div>
+
+        </section>
+
+
+        <!-- AI PANEL -->
+        <section id="aiPanel" class="ai-panel">
+
+            <div class="ai-panel-header">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+                <div>
+                    <p>AI NUTRITION LAB</p>
+
+                    <h2>Phân tích thực phẩm</h2>
+                </div>
+
+            </div>
+
+
+            <div id="aiEmpty" class="ai-empty">
+
+                <div class="ai-empty-icon">
+                    🔍
+                </div>
+
+                <h3>Chọn một thực phẩm</h3>
+
+                <p>
+                    AI sẽ giúp bạn tìm hiểu thông tin an toàn thực phẩm
+                </p>
+
+            </div>
+
+
+            <div id="aiContent" class="ai-content">
+
+                <div class="selected-food">
+
+                    <span id="selectedIcon">
+                        🥩
+                    </span>
+
+                    <div>
+
+                        <p>THỰC PHẨM ĐƯỢC CHỌN</p>
+
+                        <h2 id="selectedName">
+                            Thịt heo
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <button id="analyzeBtn" class="analyze-btn">
+                    🤖 AI phân tích
+                </button>
+
+
+                <div id="aiLoading" class="ai-loading">
+
+                    <div class="loading-icon">
+                        🤖
+                    </div>
+
+                    <p>
+                        AI đang phân tích<span class="dots">...</span>
+                    </p>
+
+                </div>
+
+
+                <div id="analysisResult" class="analysis-result">
+
+                    <div class="analysis-card">
+
+                        <span>📂</span>
+
+                        <div>
+
+                            <h3>Nhóm thực phẩm</h3>
+
+                            <p id="foodCategory">
+                                Thịt
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-card">
+
+                        <span>🔎</span>
+
+                        <div>
+
+                            <h3>Nhận biết thực phẩm tươi</h3>
+
+                            <p id="freshnessInfo">
+                                Có màu sắc tự nhiên và không có dấu hiệu bất thường.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-card">
+
+                        <span>❄️</span>
+
+                        <div>
+
+                            <h3>Cách bảo quản</h3>
+
+                            <p id="storageInfo">
+                                Bảo quản đúng nhiệt độ và sử dụng trong thời gian phù hợp.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis-card warning-card">
+
+                        <span>⚠️</span>
+
+                        <div>
+
+                            <h3>Lưu ý an toàn</h3>
+
+                            <p id="safetyInfo">
+                                Cần bảo quản và chế biến đúng cách.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        🧪 AI Nutrition Lab | Học tập thông minh cùng AI
+
+    </footer>
+
+
+    <script src="safety.js"></script>
+
+</body>
+</html>

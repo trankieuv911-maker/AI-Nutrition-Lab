@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bữa ăn thông minh - AI Nutrition Lab</title>
+
+    <!-- Kết nối file CSS -->
+    <link rel="stylesheet" href="meal.css">
+
+    <!-- Font chữ hiện đại -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Thanh menu -->
+    <header class="topbar">
+
+        <div class="logo">
+            🧠 <span>AI Nutrition Lab</span>
+        </div>
+
+        <nav class="menu">
+
+            <a href="index.html">🏠 Trang chủ</a>
+
+            <a href="vision.html">📷 Khám phá thực phẩm</a>
+
+            <a href="digestion.html">🫀 Hành trình tiêu hóa</a>
+
+            <a href="meal.html" class="active">🍽️ Bữa ăn thông minh</a>
+
+            <a href="#">🥗 Thực phẩm an toàn</a>
+
+            <a href="#">🤖 Hỏi AI</a>
+
+            <a href="#">📊 Hành trình học tập</a>
+
+        </nav>
+
+        <div class="ai-status">
+            🤖 AI đang hoạt động
+        </div>
+
+    </header>
+
+
+    <!-- Nội dung chính -->
+    <main class="container">
+
+        <!-- Tiêu đề -->
+        <section class="page-title">
+
+            <div>
+
+                <p class="small-title">🍽️ SMART MEAL LAB</p>
+
+                <h1>
+                    Bữa ăn
+                    <span>thông minh</span>
+                </h1>
+
+                <p class="subtitle">
+                    Hãy thiết kế một bữa ăn cân đối và để AI
+                    đánh giá khẩu phần của bạn!
+                </p>
+
+            </div>
+
+            <div class="title-icon">
+                🍱
+            </div>
+
+        </section>
+
+
+        <!-- Khu vực chính -->
+        <section class="meal-lab">
+
+
+            <!-- Danh sách thực phẩm -->
+            <div class="food-library">
+
+                <h2>🥗 Thực phẩm</h2>
+
+                <!-- Ô tìm kiếm -->
+                <div class="search-box">
+
+                    🔍
+
+                    <input type="text" id="searchFood"
+                        placeholder="Tìm thực phẩm...">
+
+                </div>
+
+
+                <!-- Nhóm thực phẩm -->
+                <div class="food-group">
+
+                    <h3>🍚 Tinh bột</h3>
+
+                    <div class="food-list">
+
+                        <button class="food-item"
+                            data-food="rice">
+                            🍚 Cơm
+                        </button>
+
+                        <button class="food-item"
+                            data-food="bread">
+                            🍞 Bánh mì
+                        </button>
+
+                        <button class="food-item"
+                            data-food="potato">
+                            🥔 Khoai tây
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-group">
+
+                    <h3>🍗 Đạm</h3>
+
+                    <div class="food-list">
+
+                        <button class="food-item"
+                            data-food="chicken">
+                            🍗 Thịt gà
+                        </button>
+
+                        <button class="food-item"
+                            data-food="egg">
+                            🥚 Trứng
+                        </button>
+
+                        <button class="food-item"
+                            data-food="fish">
+                            🐟 Cá
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-group">
+
+                    <h3>🥑 Chất béo</h3>
+
+                    <div class="food-list">
+
+                        <button class="food-item"
+                            data-food="avocado">
+                            🥑 Bơ
+                        </button>
+
+                        <button class="food-item"
+                            data-food="peanut">
+                            🥜 Đậu phộng
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-group">
+
+                    <h3>🍎 Vitamin</h3>
+
+                    <div class="food-list">
+
+                        <button class="food-item"
+                            data-food="apple">
+                            🍎 Táo
+                        </button>
+
+                        <button class="food-item"
+                            data-food="orange">
+                            🍊 Cam
+                        </button>
+
+                        <button class="food-item"
+                            data-food="vegetable">
+                            🥦 Rau xanh
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="food-group">
+
+                    <h3>💧 Khoáng chất</h3>
+
+                    <div class="food-list">
+
+                        <button class="food-item"
+                            data-food="milk">
+                            🥛 Sữa
+                        </button>
+
+                        <button class="food-item"
+                            data-food="yogurt">
+                            🥣 Sữa chua
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Khay ăn -->
+            <div class="meal-tray-section">
+
+                <h2>🍽️ Khay ăn của bạn</h2>
+
+                <div class="meal-tray" id="mealTray">
+
+                    <div class="empty-tray">
+
+                        🍽️
+
+                        <p>
+                            Hãy chọn thực phẩm
+                            để thêm vào khay
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="hint">
+                    💡 Bấm vào thực phẩm để thêm vào khay
+                </p>
+
+            </div>
+
+
+            <!-- Phân tích AI -->
+            <div class="analysis-panel">
+
+                <h2>🤖 Phân tích dinh dưỡng</h2>
+
+                <div class="nutrition-stats">
+
+                    <div class="stat-card">
+
+                        <span>🔥</span>
+
+                        <div>
+
+                            <small>Năng lượng</small>
+
+                            <strong id="calories">
+                                0 kcal
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span>💪</span>
+
+                        <div>
+
+                            <small>Protein</small>
+
+                            <strong id="protein">
+                                0 g
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span>🥑</span>
+
+                        <div>
+
+                            <small>Lipid</small>
+
+                            <strong id="lipid">
+                                0 g
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span>🍚</span>
+
+                        <div>
+
+                            <small>Glucid</small>
+
+                            <strong id="glucid">
+                                0 g
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <span>🍎</span>
+
+                        <div>
+
+                            <small>Vitamin</small>
+
+                            <strong id="vitamin">
+                                0%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Biểu đồ -->
+                <div class="chart-section">
+
+                    <h3>📊 Tỉ lệ nhóm chất</h3>
+
+                    <div class="chart" id="nutritionChart">
+
+                        <div class="chart-center">
+                            AI
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Nút đánh giá -->
+                <button id="evaluateButton"
+                    class="evaluate-button">
+
+                    🤖 Đánh giá khẩu phần
+
+                </button>
+
+
+                <!-- Nhận xét AI -->
+                <div class="ai-feedback"
+                    id="aiFeedback">
+
+                    <span>💬</span>
+
+                    <p>
+                        Hãy thiết kế bữa ăn để AI
+                        đưa ra nhận xét nhé!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Kết nối JavaScript -->
+    <script src="progress.js"></script>
+    <script src="meal.js"></script>
+
+</body>
+
+</html>

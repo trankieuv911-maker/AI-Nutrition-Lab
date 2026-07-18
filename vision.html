@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Food Scanner | AI Nutrition Lab</title>
+
+    <!-- Font chữ hiện đại -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="vision.css">
+</head>
+
+<body>
+
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">🧠</span>
+            <span>AI Nutrition <b>Lab</b></span>
+        </div>
+
+        <nav>
+            <a href="#"><i class="fa-solid fa-house"></i> Trang chủ</a>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-microscope"></i>
+                Khám phá thực phẩm
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-dna"></i>
+                Hành trình tiêu hóa
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bowl-food"></i>
+                Bữa ăn thông minh
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-shield-heart"></i>
+                Thực phẩm an toàn
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-robot"></i>
+                Hỏi AI
+            </a>
+        </nav>
+
+        <div class="student">
+            <div class="student-avatar">👩‍🔬</div>
+            <span>Nhà khoa học trẻ</span>
+        </div>
+
+    </header>
+
+
+    <!-- KHU VỰC CHÍNH -->
+    <main class="container">
+
+        <!-- TIÊU ĐỀ -->
+        <section class="hero">
+
+            <div class="hero-icon">🔬</div>
+
+            <p class="tag">✨ AI FOOD SCANNER</p>
+
+            <h1>
+                Khám phá thực phẩm
+                <span>bằng AI</span>
+            </h1>
+
+            <p class="subtitle">
+                Tải ảnh thực phẩm và để AI giúp bạn khám phá giá trị dinh dưỡng!
+            </p>
+
+        </section>
+
+
+        <!-- KHU VỰC UPLOAD -->
+        <section class="scanner-card">
+
+            <div class="scanner-title">
+                <div>
+                    <h2>📸 Tải ảnh thực phẩm</h2>
+                    <p>Hãy cho AI xem món ăn hoặc thực phẩm của bạn!</p>
+                </div>
+
+                <div class="ai-status">
+                    <span></span>
+                    AI READY
+                </div>
+            </div>
+
+
+            <!-- KHU VỰC KÉO THẢ -->
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-content">
+
+                    <div class="upload-icon">
+                        📷
+                    </div>
+
+                    <h3>Kéo thả ảnh vào đây</h3>
+
+                    <p>hoặc</p>
+
+                    <label for="imageInput" class="choose-btn">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Chọn ảnh từ máy tính
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/png, image/jpeg, image/jpg"
+                    >
+
+                    <small>Hỗ trợ JPG, PNG, JPEG</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ẢNH XEM TRƯỚC -->
+            <div class="preview-area" id="previewArea">
+
+                <div class="preview-header">
+                    <h3>🖼️ Ảnh thực phẩm của bạn</h3>
+
+                    <button id="changeImageBtn">
+                        🔄 Chọn ảnh khác
+                    </button>
+                </div>
+
+                <div class="preview-image-wrapper">
+
+                    <img id="previewImage" alt="Ảnh thực phẩm">
+
+                    <div class="scan-line"></div>
+
+                </div>
+
+                <button class="analyze-btn" id="analyzeBtn">
+                    ✨ PHÂN TÍCH ẢNH BẰNG AI
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOADING AI -->
+        <section class="loading-box" id="loadingBox">
+
+            <div class="ai-loader">
+                🤖
+            </div>
+
+            <h2>AI đang phân tích ảnh...</h2>
+
+            <p>Đang nhận diện thực phẩm và các nhóm chất dinh dưỡng</p>
+
+            <div class="progress">
+                <div></div>
+            </div>
+
+        </section>
+
+
+        <!-- KẾT QUẢ -->
+        <section class="result-section" id="resultSection">
+
+            <div class="result-header">
+
+                <div>
+                    <p class="tag">✅ AI ANALYSIS COMPLETE</p>
+
+                    <h2>
+                        Kết quả phân tích
+                        <span>thực phẩm</span>
+                    </h2>
+                </div>
+
+                <div class="xp">
+                    +10 XP ⭐
+                </div>
+
+            </div>
+
+
+            <!-- TÊN THỰC PHẨM -->
+            <div class="food-name-card">
+
+                <div class="food-icon" id="foodIcon">
+                    🥚
+                </div>
+
+                <div>
+                    <p>AI nhận diện được</p>
+                    <h2 id="foodName">Trứng gà</h2>
+                </div>
+
+                <div class="confidence">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Đã nhận diện
+                </div>
+
+            </div>
+
+
+            <!-- CÁC NHÓM CHẤT -->
+            <div class="result-grid">
+
+                <div class="info-card">
+
+                    <div class="card-icon orange">🧬</div>
+
+                    <h3>Nhóm chất dinh dưỡng</h3>
+
+                    <div class="nutrient-list" id="nutrientList">
+
+                        <span class="nutrient protein">🟠 Chất đạm</span>
+                        <span class="nutrient fat">🟡 Chất béo</span>
+                        <span class="nutrient vitamin">🟢 Vitamin</span>
+                        <span class="nutrient mineral">🟣 Chất khoáng</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="card-icon blue">⚙️</div>
+
+                    <h3>Vai trò của nhóm chất</h3>
+
+                    <p id="roleText">
+                        Chất đạm giúp xây dựng và sửa chữa các tế bào trong cơ thể.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="card-icon green">💪</div>
+
+                    <h3>Lợi ích đối với sức khỏe</h3>
+
+                    <p id="benefitText">
+                        Cung cấp chất dinh dưỡng cần thiết và hỗ trợ cơ thể phát triển.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card ai-advice">
+
+                    <div class="card-icon purple">💡</div>
+
+                    <h3>Lời khuyên của AI</h3>
+
+                    <p id="adviceText">
+                        Hãy kết hợp thực phẩm này với các nhóm thực phẩm khác để có chế độ ăn đa dạng và cân đối hơn!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- NÚT HÀNH ĐỘNG -->
+            <div class="action-buttons">
+
+                <button id="newScanBtn">
+                    🔍 Phân tích ảnh khác
+                </button>
+
+                <button id="saveBtn">
+                    💾 Lưu kết quả
+                </button>
+
+                <button id="learnBtn">
+                    📚 Tìm hiểu thêm
+                </button>
+
+            </div>
+
+
+            <div class="success-message">
+                🎉 Bạn đã khám phá thành công một loại thực phẩm!
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- THÔNG BÁO -->
+    <div class="toast" id="toast">
+        ✅ Đã lưu kết quả phân tích!
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="vision.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #eefaff, #f4fff7);
+    color: #17324d;
+    min-height: 100vh;
+}
+
+
+/* Thanh menu trên cùng */
+.topbar {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #168aad;
+}
+
+.ai-status {
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: #e3f8ed;
+    color: #168a5a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* Nội dung chính */
+.container {
+    width: 88%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 0 70px;
+}
+
+
+/* Tiêu đề */
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.title-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #b9f3d0, #a9e7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    box-shadow: 0 10px 25px rgba(22, 138, 173, 0.15);
+}
+
+.page-title h1 {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: #718096;
+}
+
+
+/* Khu vực mô phỏng */
+.digestion-lab {
+    display: grid;
+    grid-template-columns: 230px 1fr 300px;
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* Các card */
+.food-panel,
+.body-model,
+.info-panel {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.food-panel h2,
+.body-model h2,
+.info-panel h2 {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+
+/* Thức ăn */
+.food-panel {
+    text-align: center;
+}
+
+.food-item {
+    width: 100px;
+    height: 100px;
+    margin: 55px auto 25px;
+    border-radius: 50%;
+    background: #fff4df;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    box-shadow: 0 12px 25px rgba(255, 170, 0, 0.2);
+    transition: 0.8s ease;
+    position: relative;
+    z-index: 5;
+}
+
+.food-item.moving {
+    animation: foodMove 1.2s ease-in-out;
+}
+
+.food-panel p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Mô hình cơ thể */
+.body-model {
+    min-height: 530px;
+    position: relative;
+}
+
+.organs {
+    height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.organs::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 90%;
+    background: linear-gradient(#168aad, #28a86b);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    opacity: 0.25;
+}
+
+.organ {
+    position: relative;
+    z-index: 2;
+    width: 190px;
+    min-height: 42px;
+    border: none;
+    border-radius: 15px;
+    background: #f1fbfc;
+    color: #17324d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.organ:hover {
+    transform: scale(1.06);
+    background: #e3f8ed;
+    color: #168aad;
+}
+
+.organ.active {
+    background: linear-gradient(135deg, #168aad, #28a86b);
+    color: white;
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(22, 138, 173, 0.3);
+}
+
+
+/* Thông tin cơ quan */
+.info-panel {
+    min-height: 530px;
+}
+
+#organInfo {
+    color: #718096;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.info-box {
+    animation: fadeIn 0.5s ease;
+}
+
+.info-box h3 {
+    color: #168aad;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    background: #f4fbfc;
+    border-left: 4px solid #28a86b;
+}
+
+.info-item strong {
+    display: block;
+    color: #28a86b;
+    margin-bottom: 6px;
+}
+
+.info-item p {
+    color: #5f7184;
+}
+
+
+/* Nút điều khiển */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 35px 0 25px;
+}
+
+.controls button {
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#startBtn {
+    background: linear-gradient(135deg, #168aad, #28a86b);
+    color: white;
+    box-shadow: 0 8px 20px rgba(22, 138, 173, 0.25);
+}
+
+#pauseBtn {
+    background: #fff4df;
+    color: #b87900;
+}
+
+#resetBtn {
+    background: #edf2f7;
+    color: #5f7184;
+}
+
+.controls button:hover {
+    transform: translateY(-4px);
+}
+
+
+/* Thanh tiến trình */
+.progress-section {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+#progressText {
+    color: #168aad;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #eaf1f4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #168aad, #28a86b);
+    border-radius: 20px;
+    transition: 0.8s ease;
+}
+
+
+/* Animation thức ăn */
+@keyframes foodMove {
+    0% {
+        transform: translateX(0) scale(1);
+    }
+
+    50% {
+        transform: translateX(100px) scale(1.15);
+    }
+
+    100% {
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .digestion-lab {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .info-panel {
+        grid-column: 1 / -1;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 16px 5%;
+    }
+
+    .ai-status {
+        display: none;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .page-title h1 {
+        font-size: 30px;
+    }
+
+    .digestion-lab {
+        grid-template-columns: 1fr;
+    }
+
+    .food-panel {
+        order: 1;
+    }
+
+    .body-model {
+        order: 2;
+    }
+
+    .info-panel {
+        order: 3;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+}

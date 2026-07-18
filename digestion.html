@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hành trình tiêu hóa - AI Nutrition Lab</title>
+
+    <!-- Kết nối file CSS -->
+    <link rel="stylesheet" href="digestion.css">
+
+    <!-- Font chữ hiện đại -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Thanh menu -->
+    <header class="topbar">
+
+        <div class="logo">
+            🧠 <span>AI Nutrition Lab</span>
+        </div>
+
+        <div class="ai-status">
+            🤖 AI đang hoạt động
+        </div>
+
+    </header>
+
+
+    <!-- Nội dung chính -->
+    <main class="container">
+
+        <!-- Tiêu đề -->
+        <section class="page-title">
+
+            <span class="title-icon">🫀</span>
+
+            <div>
+                <h1>Hành trình tiêu hóa</h1>
+
+                <p>
+                    Khám phá hành trình của thức ăn qua hệ tiêu hóa
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- Khu vực mô phỏng -->
+        <section class="digestion-lab">
+
+
+            <!-- Khu vực bên trái -->
+            <div class="food-panel">
+
+                <h2>🍎 Thức ăn</h2>
+
+                <div class="food-item" id="food">
+
+                    🍎
+
+                </div>
+
+                <p>
+                    Theo dõi thức ăn di chuyển
+                    qua các cơ quan tiêu hóa
+                </p>
+
+            </div>
+
+
+            <!-- Mô hình hệ tiêu hóa -->
+            <div class="body-model">
+
+                <h2>🧍 Hệ tiêu hóa</h2>
+
+                <div class="organs">
+
+                    <button class="organ" data-organ="mouth">
+                        👄<span>Miệng</span>
+                    </button>
+
+                    <button class="organ" data-organ="esophagus">
+                        🔽<span>Thực quản</span>
+                    </button>
+
+                    <button class="organ" data-organ="stomach">
+                        🫃<span>Dạ dày</span>
+                    </button>
+
+                    <button class="organ" data-organ="liver">
+                        🟤<span>Gan</span>
+                    </button>
+
+                    <button class="organ" data-organ="gallbladder">
+                        🟢<span>Túi mật</span>
+                    </button>
+
+                    <button class="organ" data-organ="pancreas">
+                        🟡<span>Tụy</span>
+                    </button>
+
+                    <button class="organ" data-organ="small-intestine">
+                        🌀<span>Ruột non</span>
+                    </button>
+
+                    <button class="organ" data-organ="large-intestine">
+                        🔵<span>Ruột già</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hộp thông tin -->
+            <div class="info-panel">
+
+                <h2>🔬 Thông tin cơ quan</h2>
+
+                <div id="organInfo">
+
+                    <p>
+                        👆 Hãy bấm vào một cơ quan để khám phá
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Khu vực điều khiển -->
+        <section class="controls">
+
+            <button id="startBtn">
+                ▶ Bắt đầu
+            </button>
+
+            <button id="pauseBtn">
+                ⏸ Tạm dừng
+            </button>
+
+            <button id="resetBtn">
+                🔄 Làm lại
+            </button>
+
+        </section>
+
+
+        <!-- Thanh tiến trình -->
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <span>Tiến trình tiêu hóa</span>
+
+                <span id="progressText">0%</span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div id="progressFill"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Kết nối JavaScript -->
+    <script src="progress.js"></script>
+    <script src="digestion.js"></script>
+
+</body>
+
+</html>
